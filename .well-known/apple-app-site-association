@@ -2,7 +2,7 @@
   "applinks": {
     "details": [
       {
-        "appIDs": ["EQUIPO.com.trackcoach.app"],
+        "appIDs": ["4UH533PRY9.com.trackcoach.app"],
         "components": [{ "/": "/g/*", "comment": "Invitación a un ride en grupo" }]
       }
     ]
