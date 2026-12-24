@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Te invitaron a un ride · TrackCoach</title>
+<meta property="og:title" content="Te invitaron a un ride">
+<meta property="og:description" content="Ábrelo en TrackCoach para ver la ruta, el día y la hora.">
+<meta property="og:image" content="https://hanselbc.github.io/logo.png">
+<link rel="icon" href="../favicon.png">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: #12161a; color: #f8fafc; font-family: -apple-system, system-ui, Roboto, sans-serif; display: flex; justify-content: center; }
+  main { width: 100%; max-width: 420px; padding: max(48px, env(safe-area-inset-top)) 24px max(32px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 18px; }
+  .logo { width: 88px; height: 88px; border-radius: 22px; align-self: center; }
+  h1 { font-family: -apple-system, system-ui, sans-serif; font-weight: 800; letter-spacing: -0.3px; font-size: 30px; line-height: 1.15; margin: 8px 0 0; text-align: center; }
+  p { margin: 0; color: #9ca3af; font-size: 16px; line-height: 1.45; text-align: center; }
+  .boton { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; border-radius: 16px; background: #ff5500; color: #fff; font-weight: 700; font-size: 18px; text-decoration: none; margin-top: 10px; }
+  .tarjeta { background: #1e242b; border-radius: 16px; padding: 16px; display: flex; gap: 12px; align-items: flex-start; }
+  .tarjeta p { text-align: left; font-size: 15px; }
+  .tarjeta b { color: #f8fafc; display: block; margin-bottom: 4px; font-size: 16px; }
+  svg { flex: none; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="../logo.png" alt="TrackCoach">
+  <div id="valido" hidden>
+    <h1>Te invitaron a un ride</h1>
+    <p style="margin-top:10px">Ábrelo en TrackCoach para ver la ruta, el día y la hora, y unirte.</p>
+    <a id="abrir" class="boton" href="#">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+      Abrir en TrackCoach
+    </a>
+  </div>
+  <div id="invalido" hidden>
+    <h1>Este enlace no está completo</h1>
+    <p style="margin-top:10px">Pídele el enlace otra vez a quien te invitó.</p>
+  </div>
+  <div class="tarjeta">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff9a3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5v.01"/></svg>
+    <p><b>¿No tienes TrackCoach?</b>Todavía no está en el App Store ni en Google Play. Por ahora solo la tienen quienes la están probando.</p>
+  </div>
+</main>
+<script>
+  // El código solo viaja al teléfono: esta página no consulta nada ni muestra datos del ride.
+  var c = (new URLSearchParams(location.search).get('c') || '').trim();
+  if (/^[A-Za-z0-9]{6,32}$/.test(c)) {
+    document.getElementById('abrir').href = 'trackcoach://grupo?c=' + encodeURIComponent(c.toUpperCase());
+    document.getElementById('valido').hidden = false;
+  } else {
+    document.getElementById('invalido').hidden = false;
+  }
+</script>
+</body>
+</html>

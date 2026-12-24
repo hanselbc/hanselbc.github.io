@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["EQUIPO.com.trackcoach.app"],
+        "components": [{ "/": "/g/*", "comment": "Invitación a un ride en grupo" }]
+      }
+    ]
+  }
+}
