@@ -3,7 +3,10 @@
     "details": [
       {
         "appIDs": ["4UH533PRY9.com.trackcoach.app"],
-        "components": [{ "/": "/g/*", "comment": "Invitación a un ride en grupo" }]
+        "components": [
+          { "/": "/g/*", "comment": "Invitación a un ride en grupo" },
+          { "/": "/r/*", "comment": "Un ride compartido" }
+        ]
       }
     ]
   }
